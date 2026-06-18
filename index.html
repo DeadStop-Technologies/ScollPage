@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrollPage Prototype</title>
+    <!-- Google fonts for elegant headings and clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with logo and global actions -->
+    <header class="app-header">
+        <div class="logo">ScrollPage</div>
+        <input type="search" class="search" placeholder="Search…"/>
+        <div class="header-actions">
+            <button id="createPostBtn" class="primary-btn">Create Post</button>
+            <button id="connectAccountsBtn" class="secondary-btn">Connect Accounts</button>
+        </div>
+    </header>
+
+    <!-- Navigation bar -->
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#" data-page="hubPage" class="nav-link active">Hub</a></li>
+            <li><a href="#" data-page="pagesPage" class="nav-link">My Pages</a></li>
+            <li><a href="#" data-page="majorPage" class="nav-link">Major Scroll</a></li>
+            <li><a href="#" data-page="circlesPage" class="nav-link">Circles</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main content area containing the different pages -->
+    <main class="app-main">
+        <!-- Hub page: overview dashboard -->
+        <section id="hubPage" class="page">
+            <!-- Persona carousel for quick persona switching -->
+            <div class="carousel-wrapper">
+                <button id="prevPersona" class="carousel-btn">&#9664;</button>
+                <div id="personaContainer" class="carousel-container"></div>
+                <button id="nextPersona" class="carousel-btn">&#9654;</button>
+            </div>
+
+            <!-- Three column grid: feeds, composer, major preview -->
+            <div class="hub-grid">
+                <!-- Left column: top feeds -->
+                <aside class="column feeds-column">
+                    <h2>Top Feeds</h2>
+                    <div class="carousel-wrapper small">
+                        <button id="prevFeed" class="carousel-btn">&#9664;</button>
+                        <div id="feedContainer" class="carousel-container feeds"></div>
+                        <button id="nextFeed" class="carousel-btn">&#9654;</button>
+                    </div>
+                </aside>
+
+                <!-- Centre column: master scroll composer and latest activity -->
+                <section class="column master-column">
+                    <h2>Master Scroll</h2>
+                    <textarea id="postContent" class="post-input" placeholder="Write your post here…"></textarea>
+                    <div class="composer-controls">
+                        <select id="postPersonaSelect" class="composer-select"></select>
+                        <select id="postCircleSelect" class="composer-select"></select>
+                        <div id="platformsContainer" class="platforms-select"></div>
+                        <button id="publishBtn" class="primary-btn">Publish</button>
+                    </div>
+                    <div id="vibeCoach" class="vibe-coach">
+                        <h3>Vibe Coach</h3>
+                        <p id="vibeMessage">Start typing above and I'll offer suggestions…</p>
+                    </div>
+                    <div id="latestActivity" class="latest-activity">
+                        <h3>Latest Activity</h3>
+                        <div id="latestActivityList"></div>
+                    </div>
+                </section>
+
+                <!-- Right column: major scroll preview -->
+                <aside class="column major-column">
+                    <h2>Major Scroll</h2>
+                    <div id="majorPreviewList" class="major-preview"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- My Pages page: detailed view of each persona -->
+        <section id="pagesPage" class="page hidden">
+            <h2>My Pages</h2>
+            <div id="pagesList" class="pages-list"></div>
+        </section>
+
+        <!-- Major scroll page: full combined feed -->
+        <section id="majorPage" class="page hidden">
+            <h2>Major Scroll</h2>
+            <div id="majorFullList" class="major-full-list"></div>
+        </section>
+
+        <!-- Circles page: friend requests and circle assignment -->
+        <section id="circlesPage" class="page hidden">
+            <h2>Friend Requests & Circles</h2>
+            <div id="friendRequests" class="requests-list"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

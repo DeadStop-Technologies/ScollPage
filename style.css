@@ -1,0 +1,502 @@
+/*
+ * Global styles for the ScrollPage prototype.  The aesthetic
+ * combines a modern dashboard layout with the warmth of an old
+ * manuscript.  Colours are inspired by parchment, ink and antique
+ * metal.  Typography mixes an elegant serif for headings with a
+ * simple sans‑serif for body copy.
+ */
+
+/* Colour palette */
+:root {
+    --parchment: #f5f2e9;
+    --parchment-dark: #eae4d3;
+    --ink: #2b2a28;
+    --ink-light: #3f3d39;
+    --gold: #c8a254;
+    --gold-dark: #a67c2b;
+    --accent-red: #8c3b3b;
+    --accent-green: #3b6e59;
+    --white: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Base typography */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--parchment);
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin-top: 0;
+    color: var(--ink);
+}
+
+h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1.5rem;
+}
+
+h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.2rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+/* Utility classes */
+.hidden {
+    display: none !important;
+}
+
+.primary-btn,
+.secondary-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.primary-btn {
+    background-color: var(--ink);
+    color: var(--parchment);
+}
+
+.primary-btn:hover {
+    background-color: var(--ink-light);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+}
+
+.secondary-btn:hover {
+    background-color: var(--ink);
+    color: var(--parchment);
+}
+
+/* Header */
+.app-header {
+    background-color: var(--ink);
+    color: var(--parchment);
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.app-header .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.app-header .search {
+    flex: 1;
+    margin: 0 1rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--ink-light);
+    color: var(--parchment);
+    font-size: 0.9rem;
+}
+
+.app-header .search::placeholder {
+    color: var(--parchment-dark);
+}
+
+.header-actions button + button {
+    margin-left: 0.5rem;
+}
+
+/* Navigation bar */
+.main-nav {
+    background-color: var(--parchment-dark);
+    border-bottom: 1px solid var(--gold);
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.main-nav .nav-link {
+    display: block;
+    padding: 0.75rem 1.2rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.main-nav .nav-link:hover {
+    background-color: var(--gold);
+    color: var(--parchment);
+}
+
+.main-nav .nav-link.active {
+    background-color: var(--ink);
+    color: var(--parchment);
+}
+
+/* Main page container */
+.app-main {
+    padding: 1rem;
+}
+
+/* Grid layout for hub page */
+.hub-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.2fr;
+    grid-gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Column styles */
+.column {
+    background-color: var(--parchment-dark);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 2px 4px var(--shadow);
+    overflow: hidden;
+}
+
+/* Persona carousel */
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.carousel-wrapper.small {
+    margin-top: 0;
+}
+
+.carousel-container {
+    display: flex;
+    overflow: hidden;
+    flex: 1;
+}
+
+.carousel-container.feeds {
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.carousel-btn {
+    background-color: var(--ink);
+    color: var(--parchment);
+    border: none;
+    padding: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.carousel-btn:hover {
+    background-color: var(--ink-light);
+}
+
+/* Persona card */
+.persona-card {
+    background-color: var(--parchment);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    margin: 0 0.5rem;
+    padding: 0.5rem;
+    min-width: 130px;
+    text-align: center;
+    box-shadow: 0 1px 3px var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.persona-card:hover {
+    transform: translateY(-4px);
+}
+
+.persona-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--ink-light);
+    color: var(--parchment);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 0.5rem auto;
+}
+
+.persona-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.persona-desc {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    line-height: 1.3;
+}
+
+/* Feed card */
+.feed-card {
+    background-color: var(--parchment);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+.feed-card h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+}
+
+.feed-card p {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+}
+
+/* Composer */
+.post-input {
+    width: 100%;
+    height: 80px;
+    padding: 0.5rem;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 0.9rem;
+    background-color: var(--parchment);
+    color: var(--ink);
+}
+
+.composer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+}
+
+.composer-select {
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--gold);
+    background-color: var(--parchment);
+    font-size: 0.85rem;
+    color: var(--ink);
+}
+
+.platforms-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.platform-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+}
+
+.platform-checkbox input {
+    margin: 0;
+}
+
+/* Vibe Coach and Latest Activity */
+.vibe-coach, .latest-activity {
+    background-color: var(--parchment);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+.vibe-coach h3, .latest-activity h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Major scroll preview */
+.major-preview .post {
+    border-bottom: 1px solid var(--gold);
+    padding: 0.5rem 0;
+}
+
+.major-preview .post:last-child {
+    border-bottom: none;
+}
+
+.major-preview .post h4 {
+    margin: 0 0 0.2rem 0;
+    font-size: 0.9rem;
+}
+
+.major-preview .post p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+}
+
+/* Pages list */
+.pages-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.page-card {
+    background-color: var(--parchment);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+.page-card h4 {
+    margin-top: 0;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+
+.page-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+}
+
+/* Friend requests */
+.requests-list {
+    margin-top: 1rem;
+}
+
+.request-card {
+    background-color: var(--parchment);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 1px 3px var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.request-info {
+    flex: 1;
+}
+
+.request-info h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink);
+}
+
+.request-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+}
+
+.request-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.request-actions select {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background-color: var(--parchment);
+    color: var(--ink);
+}
+
+.request-actions button {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    background-color: var(--ink);
+    color: var(--parchment);
+    transition: background-color 0.2s ease;
+}
+
+.request-actions button:hover {
+    background-color: var(--ink-light);
+}
+
+/* Major scroll full page */
+.major-full-list {
+    margin-top: 1rem;
+}
+
+.major-full-list .post {
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.6rem;
+    background-color: var(--parchment);
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+.major-full-list .post h4 {
+    margin: 0 0 0.2rem 0;
+    font-size: 1rem;
+}
+
+.major-full-list .post p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .hub-grid {
+        grid-template-columns: 1fr;
+    }
+    .feeds-column, .master-column, .major-column {
+        margin-bottom: 1rem;
+    }
+    .app-header, .main-nav ul {
+        flex-wrap: wrap;
+    }
+    .app-header .search {
+        margin: 0.5rem 0;
+    }
+}
